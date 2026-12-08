@@ -15,10 +15,24 @@ export function Navbar() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="text-lg font-bold tracking-tight text-neutral-900"
+          className="group flex items-center gap-2.5 text-lg font-bold tracking-tight text-neutral-900"
           onClick={() => dispatch(closeMobileMenu())}
         >
-          Velora
+          <span className="velora-logo-badge relative flex h-9 w-9 items-center justify-center rounded-xl text-white shadow-sm ring-1 ring-neutral-900/10 transition-all duration-300 group-hover:scale-110 group-hover:shadow-md">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              className="h-4.5 w-4.5 transition-transform duration-300 group-hover:scale-110"
+            >
+              <path d="M4 6l8 12L20 6" strokeLinecap="round" strokeLinejoin="round" />
+              <circle cx="12" cy="7" r="1.5" fill="currentColor" stroke="none" />
+            </svg>
+          </span>
+          <span className="bg-gradient-to-r from-neutral-900 via-neutral-700 to-neutral-900 bg-clip-text text-xl font-extrabold tracking-tight text-transparent">
+            Velora
+          </span>
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex">

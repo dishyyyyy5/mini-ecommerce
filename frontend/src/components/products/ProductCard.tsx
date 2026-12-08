@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import type { Product } from "@/types";
 import { formatPrice } from "@/lib/format";
@@ -8,6 +9,7 @@ import { addToCart } from "@/store/slices/cartSlice";
 
 export function ProductCard({ product }: { product: Product }) {
   const dispatch = useAppDispatch();
+  const [justAdded, setJustAdded] = useState(false);
   const categoryName =
     typeof product.category === "object" && product.category !== null
       ? product.category.name
@@ -30,10 +32,12 @@ export function ProductCard({ product }: { product: Product }) {
         maxStock: product.stock,
       })
     );
+    setJustAdded(true);
+    setTimeout(() => setJustAdded(false), 1500);
   };
 
   return (
-    <div className="group flex flex-col overflow-hidden rounded-xl border border-neutral-200 bg-white transition hover:shadow-md">
+    <div className="group flex flex-col overflow-hidden rounded-xl border border-neutral-200 bg-white transition-all duration-200 hover:-translate-y-1 hover:shadow-lg">
       <Link href={`/products/${product.slug}`} className="relative aspect-[4/3] overflow-hidden bg-neutral-100">
         <img
           src={imageUrl}
@@ -69,9 +73,13 @@ export function ProductCard({ product }: { product: Product }) {
             type="button"
             onClick={handleAdd}
             disabled={product.stock <= 0}
-            className="rounded-lg bg-neutral-900 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-neutral-800 disabled:cursor-not-allowed disabled:bg-neutral-300"
+            className="rounded-lg bg-neutral-900 px-3.5 py-2 text-xs font-medium text-white transition-all duration-150 hover:bg-neutral-800 active:scale-95 disabled:cursor-not-allowed disabled:bg-neutral-300"
           >
-            {product.stock > 0 ? "Add to Cart" : "Sold Out"}
+            {product.stock <= 0
+              ? "Sold Out"
+              : justAdded
+              ? "Added ✓"
+              : "Add to Cart"}
           </button>
         </div>
       </div>

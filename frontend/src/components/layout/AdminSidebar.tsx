@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { useQueryClient } from "@tanstack/react-query";
 import { clearAdminToken } from "@/lib/api";
 
 const NAV_ITEMS = [
@@ -14,10 +15,12 @@ const NAV_ITEMS = [
 export function AdminSidebar() {
   const pathname = usePathname();
   const router = useRouter();
+  const queryClient = useQueryClient();
 
   const handleLogout = () => {
     clearAdminToken();
-    router.push("/admin/login");
+    queryClient.clear();
+    router.replace("/admin/login");
   };
 
   return (

@@ -70,9 +70,14 @@ export default function HomePage() {
               <Link
                 key={cat._id}
                 href={`/products?category=${cat.slug}`}
-                className="rounded-xl border border-neutral-200 bg-neutral-50 p-5 transition hover:border-neutral-900 hover:bg-white"
+                className="group rounded-xl border border-neutral-200 bg-neutral-50 p-5 transition-all duration-200 hover:-translate-y-1 hover:border-neutral-900 hover:bg-white hover:shadow-md"
               >
-                <h3 className="font-semibold text-neutral-900">{cat.name}</h3>
+                <div className="flex items-center justify-between">
+                  <h3 className="font-semibold text-neutral-900">{cat.name}</h3>
+                  <span className="text-xs text-neutral-400 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-neutral-900">
+                    →
+                  </span>
+                </div>
                 {cat.description && (
                   <p className="mt-1 line-clamp-2 text-xs text-neutral-500">
                     {cat.description}
