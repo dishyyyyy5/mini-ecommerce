@@ -127,7 +127,7 @@ export function ProductForm({
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div>
           <label className="block text-sm font-medium text-neutral-700">
-            Price ($)
+            Price (₹)
           </label>
           <input
             type="number"
