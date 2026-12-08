@@ -1,0 +1,34 @@
+import "dotenv/config";
+import express from "express";
+import cors from "cors";
+import { connectDB } from "./config/db";
+import authRouter from "./routes/auth.routes";
+import categoryRouter from "./routes/category.routes";
+import productRouter from "./routes/product.routes";
+import orderRouter from "./routes/order.routes";
+import { errorHandler } from "./middleware/errorHandler";
+
+const app = express();
+
+app.use(cors({ origin: process.env.CLIENT_URL || "http://localhost:3000" }));
+app.use(express.json());
+
+app.get("/api/health", (_req, res) => {
+  res.json({ success: true, message: "API is running" });
+});
+
+app.use("/api/auth", authRouter);
+app.use("/api/categories", categoryRouter);
+app.use("/api/products", productRouter);
+app.use("/api/orders", orderRouter);
+
+app.use(errorHandler);
+
+const port = Number(process.env.PORT || 5000);
+
+connectDB()
+  .then(() => app.listen(port, () => console.log(`API running on ${port}`)))
+  .catch((error) => {
+    console.error("Startup failed:", error);
+    process.exit(1);
+  });
