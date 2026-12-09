@@ -4,6 +4,7 @@
   "main": "index.js",
   "scripts": {
     "dev": "tsx watch src/server.ts",
+    "dev:all": "tsx watch src/server.ts & npm --prefix ../frontend run dev",
     "build": "tsc",
     "start": "node dist/server.js",
     "seed": "tsx src/seed/seed.ts"

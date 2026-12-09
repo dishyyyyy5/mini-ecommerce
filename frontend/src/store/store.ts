@@ -3,14 +3,16 @@ import { persistReducer, persistStore } from "redux-persist";
 import storage from "redux-persist/lib/storage";
 import cartReducer from "./slices/cartSlice";
 import uiReducer from "./slices/uiSlice";
+import customerReducer from "./slices/customerSlice";
 
 const rootReducer = combineReducers({
   cart: cartReducer,
   ui: uiReducer,
+  customer: customerReducer,
 });
 
 const persistedReducer = persistReducer(
-  { key: "root", storage, whitelist: ["cart"] },
+  { key: "root", storage, whitelist: ["cart", "customer"] },
   rootReducer
 );
 

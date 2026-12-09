@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import type { Product } from "@/types";
 import { formatPrice } from "@/lib/format";
@@ -8,6 +9,8 @@ import { addToCart } from "@/store/slices/cartSlice";
 
 export function ProductCard({ product }: { product: Product }) {
   const dispatch = useAppDispatch();
+  const [justAdded, setJustAdded] = useState(false);
+
   const categoryName =
     typeof product.category === "object" && product.category !== null
       ? product.category.name
@@ -30,48 +33,76 @@ export function ProductCard({ product }: { product: Product }) {
         maxStock: product.stock,
       })
     );
+    setJustAdded(true);
+    setTimeout(() => setJustAdded(false), 1500);
   };
 
   return (
-    <div className="group flex flex-col overflow-hidden rounded-xl border border-neutral-200 bg-white transition hover:shadow-md">
-      <Link href={`/products/${product.slug}`} className="relative aspect-[4/3] overflow-hidden bg-neutral-100">
+    <div className="card-3d group flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm transition-all duration-300 hover:border-sky-300 hover:shadow-xl hover:shadow-sky-100/60">
+      <Link
+        href={`/products/${product.slug}`}
+        className="relative aspect-[4/3] overflow-hidden bg-slate-100"
+      >
         <img
           src={imageUrl}
           alt={product.name}
-          className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
-        {product.stock <= 0 && (
-          <span className="absolute left-3 top-3 rounded-full bg-neutral-900/80 px-2.5 py-1 text-xs font-medium text-white">
-            Out of stock
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-900/35 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+
+        {categoryName && (
+          <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-slate-800 shadow-sm backdrop-blur-md">
+            {categoryName}
           </span>
         )}
+
+        {product.stock <= 0 ? (
+          <span className="absolute right-3 top-3 rounded-full bg-slate-900/90 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm">
+            Out of stock
+          </span>
+        ) : product.stock <= 5 ? (
+          <span className="absolute right-3 top-3 rounded-full bg-amber-500/95 px-3 py-1 text-xs font-semibold text-white shadow-sm backdrop-blur-sm">
+            Only {product.stock} left
+          </span>
+        ) : null}
+
+        <span className="pointer-events-none absolute bottom-3 right-3 translate-y-2 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-slate-900 opacity-0 shadow-md transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+          View Details →
+        </span>
       </Link>
 
-      <div className="flex flex-1 flex-col justify-between p-4">
+      <div className="flex flex-1 flex-col justify-between p-5">
         <div>
-          {categoryName && (
-            <p className="text-xs font-medium uppercase tracking-wider text-neutral-400">
-              {categoryName}
-            </p>
-          )}
           <Link href={`/products/${product.slug}`}>
-            <h3 className="mt-1 text-base font-semibold text-neutral-900 group-hover:underline">
+            <h3 className="line-clamp-1 text-base font-bold tracking-tight text-slate-900 transition-colors group-hover:text-sky-700">
               {product.name}
             </h3>
           </Link>
+          <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-500">
+            {product.description}
+          </p>
         </div>
 
-        <div className="mt-4 flex items-center justify-between">
-          <span className="text-base font-semibold text-neutral-900">
-            {formatPrice(product.price)}
-          </span>
+        <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
+          <div>
+            <p className="text-[11px] font-medium uppercase tracking-wider text-slate-400">
+              Price
+            </p>
+            <span className="text-lg font-extrabold tracking-tight text-slate-900">
+              {formatPrice(product.price)}
+            </span>
+          </div>
           <button
             type="button"
             onClick={handleAdd}
             disabled={product.stock <= 0}
-            className="rounded-lg bg-neutral-900 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-neutral-800 disabled:cursor-not-allowed disabled:bg-neutral-300"
+            className="btn-primary-glow rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition-all duration-200 hover:from-sky-500 hover:to-blue-500 active:scale-95 disabled:cursor-not-allowed disabled:from-slate-200 disabled:to-slate-200 disabled:text-slate-400 disabled:shadow-none"
           >
-            {product.stock > 0 ? "Add to Cart" : "Sold Out"}
+            {product.stock <= 0
+              ? "Sold Out"
+              : justAdded
+              ? "Added ✓"
+              : "Add to Cart"}
           </button>
         </div>
       </div>

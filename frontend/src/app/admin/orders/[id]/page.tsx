@@ -76,7 +76,7 @@ export default function AdminOrderDetailPage() {
         <p className="mt-6 text-sm text-neutral-500">Loading order details...</p>
       ) : (
         <div className="mt-6 space-y-6">
-          <div className="flex flex-col justify-between gap-4 rounded-xl border border-neutral-200 bg-white p-6 sm:flex-row sm:items-center">
+          <div className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm sm:flex-row sm:items-center">
             <div>
               <h1 className="text-xl font-bold text-neutral-900">
                 Order #{order._id.slice(-6).toUpperCase()}

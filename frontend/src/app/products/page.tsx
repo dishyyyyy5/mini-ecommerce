@@ -95,24 +95,40 @@ function ProductsContent() {
         <button
           type="button"
           onClick={() => dispatch(toggleFilterDrawer())}
-          className="rounded-lg border border-neutral-300 px-4 py-2 text-sm font-medium text-neutral-700 lg:hidden"
+          className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50"
         >
-          {filterDrawerOpen ? "Hide Filters" : "Filters"}
+          <span>Filters</span>
         </button>
       </div>
 
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-4">
-        <aside className={`${filterDrawerOpen ? "block" : "hidden"} lg:block`}>
-          <Filters
-            categories={categories}
-            values={values}
-            onChange={(next) => updateUrl(next)}
-            onReset={resetFilters}
+      {/* Bottom Sheet (All Screen Sizes) */}
+      {filterDrawerOpen && (
+        <div className="fixed inset-0 z-50 flex items-end justify-center">
+          <div
+            className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm"
+            onClick={() => dispatch(closeFilterDrawer())}
           />
-        </aside>
+          <div className="relative z-10 max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-t-3xl bg-white p-6 shadow-2xl">
+            <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-slate-300" />
+            <Filters
+              categories={categories}
+              values={values}
+              onChange={(next) => updateUrl(next)}
+              onReset={resetFilters}
+            />
+            <button
+              type="button"
+              onClick={() => dispatch(closeFilterDrawer())}
+              className="btn-primary-glow mt-4 w-full rounded-xl bg-sky-600 py-3 text-sm font-semibold text-white transition hover:bg-sky-700"
+            >
+              Apply Filters
+            </button>
+          </div>
+        </div>
+      )}
 
-        <div className="lg:col-span-3">
-          <ProductGrid products={products} isLoading={isLoading} isError={isError} />
+      <div>
+        <ProductGrid products={products} isLoading={isLoading} isError={isError} />
 
           {pagination && pagination.totalPages > 1 && (
             <div className="mt-8 flex items-center justify-center gap-2">
@@ -137,7 +153,6 @@ function ProductsContent() {
               </button>
             </div>
           )}
-        </div>
       </div>
     </div>
   );

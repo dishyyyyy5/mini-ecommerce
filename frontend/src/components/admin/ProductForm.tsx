@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { z } from "zod";
 import type { Category, Product } from "@/types";
 
@@ -57,6 +57,12 @@ export function ProductForm({
   const [isActive, setIsActive] = useState(initialData?.isActive ?? true);
   const [error, setError] = useState<string | null>(null);
 
+  useEffect(() => {
+    if (!category && categories.length > 0) {
+      setCategory(categories[0]._id);
+    }
+  }, [category, categories]);
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
@@ -90,7 +96,7 @@ export function ProductForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-5 rounded-xl border border-neutral-200 bg-white p-6"
+      className="space-y-5 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm"
     >
       {(error || serverError) && (
         <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
@@ -210,7 +216,7 @@ export function ProductForm({
       <button
         type="submit"
         disabled={isSubmitting}
-        className="rounded-lg bg-neutral-900 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-neutral-800 disabled:opacity-50"
+        className="btn-primary-glow rounded-xl bg-sky-600 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-sky-700 disabled:opacity-50"
       >
         {isSubmitting ? "Saving..." : submitLabel}
       </button>

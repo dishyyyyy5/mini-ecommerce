@@ -19,7 +19,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${inter.className} flex min-h-screen flex-col bg-white text-neutral-900 antialiased`}>
+      <body className={`${inter.className} velora-hero-gradient flex min-h-screen flex-col bg-fixed text-slate-900 antialiased`}>
         <Providers>
           <Navbar />
           <main className="flex-1">{children}</main>

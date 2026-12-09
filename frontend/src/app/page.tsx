@@ -5,6 +5,8 @@ import { useQuery } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/api";
 import type { ApiResponse, Category, PaginatedProducts } from "@/types";
 import { ProductGrid } from "@/components/products/ProductGrid";
+import { HeroCarousel } from "@/components/home/HeroCarousel";
+import { ScrollReveal } from "@/components/home/ScrollReveal";
 
 export default function HomePage() {
   const { data: categoriesData } = useQuery({
@@ -27,65 +29,69 @@ export default function HomePage() {
 
   return (
     <div>
-      {/* Hero Section */}
-      <section className="border-b border-neutral-200 bg-neutral-950 text-white">
-        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-widest text-neutral-400">
-              Curated Essentials
-            </p>
-            <h1 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">
-              Thoughtful objects for everyday living.
-            </h1>
-            <p className="mt-4 text-base text-neutral-300 sm:text-lg">
-              Explore our collection of minimalist electronics, organic apparel,
-              and handcrafted home goods.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-4">
-              <Link
-                href="/products"
-                className="rounded-lg bg-white px-6 py-3 text-sm font-semibold text-neutral-900 transition hover:bg-neutral-200"
-              >
-                Shop All Products
-              </Link>
-              <Link
-                href="/cart"
-                className="rounded-lg border border-neutral-700 px-6 py-3 text-sm font-semibold text-white transition hover:bg-neutral-900"
-              >
-                View Cart
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <div className="animate-fade-in-up">
+        <HeroCarousel />
+      </div>
 
       {/* Categories */}
       {categories.length > 0 && (
-        <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <ScrollReveal delayMs={100}>
+          <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
           <h2 className="text-xl font-bold tracking-tight text-neutral-900">
             Shop by Category
           </h2>
-          <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {categories.map((cat) => (
-              <Link
-                key={cat._id}
-                href={`/products?category=${cat.slug}`}
-                className="rounded-xl border border-neutral-200 bg-neutral-50 p-5 transition hover:border-neutral-900 hover:bg-white"
-              >
-                <h3 className="font-semibold text-neutral-900">{cat.name}</h3>
-                {cat.description && (
-                  <p className="mt-1 line-clamp-2 text-xs text-neutral-500">
-                    {cat.description}
-                  </p>
-                )}
-              </Link>
-            ))}
+          <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {categories.map((cat, idx) => {
+              const cardThemes = [
+                "from-sky-50 via-blue-50/70 to-white border-sky-200/80 hover:border-sky-400",
+                "from-indigo-50 via-sky-50/70 to-white border-indigo-200/80 hover:border-indigo-400",
+                "from-teal-50 via-emerald-50/70 to-white border-teal-200/80 hover:border-teal-400",
+                "from-amber-50 via-orange-50/70 to-white border-amber-200/80 hover:border-amber-400",
+              ];
+              const badgeThemes = [
+                "bg-sky-600 text-white",
+                "bg-indigo-600 text-white",
+                "bg-teal-600 text-white",
+                "bg-amber-600 text-white",
+              ];
+              const theme = cardThemes[idx % cardThemes.length];
+              const badge = badgeThemes[idx % badgeThemes.length];
+
+              return (
+                <Link
+                  key={cat._id}
+                  href={`/products?category=${cat.slug}`}
+                  className={`card-3d group relative overflow-hidden rounded-2xl border bg-gradient-to-br p-6 shadow-sm transition-all duration-300 hover:shadow-lg ${theme}`}
+                >
+                  <div className="flex items-start justify-between">
+                    <span
+                      className={`flex h-10 w-10 items-center justify-center rounded-xl text-sm font-bold shadow-sm ${badge}`}
+                    >
+                      {cat.name.slice(0, 2).toUpperCase()}
+                    </span>
+                    <span className="rounded-full bg-white/80 px-2.5 py-1 text-xs font-semibold text-slate-700 shadow-sm transition-transform duration-200 group-hover:translate-x-1">
+                      Explore →
+                    </span>
+                  </div>
+                  <h3 className="mt-4 text-lg font-bold tracking-tight text-slate-900">
+                    {cat.name}
+                  </h3>
+                  {cat.description && (
+                    <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600">
+                      {cat.description}
+                    </p>
+                  )}
+                </Link>
+              );
+            })}
           </div>
-        </section>
+          </section>
+        </ScrollReveal>
       )}
 
       {/* Featured Products */}
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <ScrollReveal delayMs={150}>
+        <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="mb-6 flex items-center justify-between">
           <h2 className="text-xl font-bold tracking-tight text-neutral-900">
             Featured Products
@@ -97,8 +103,9 @@ export default function HomePage() {
             View all →
           </Link>
         </div>
-        <ProductGrid products={products} isLoading={isLoading} isError={isError} />
-      </section>
+          <ProductGrid products={products} isLoading={isLoading} isError={isError} />
+        </section>
+      </ScrollReveal>
     </div>
   );
 }
