@@ -72,9 +72,12 @@ export default function HomePage() {
       {categories.length > 0 && (
         <ScrollReveal delayMs={100}>
           <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-          <h2 className="text-xl font-bold tracking-tight text-neutral-900">
-            Shop by Category
-          </h2>
+          <div className="group mb-6">
+            <h2 className="bg-gradient-to-r from-slate-900 to-slate-700 bg-clip-text text-2xl font-extrabold tracking-tight text-transparent sm:text-3xl">
+              Shop by Category
+            </h2>
+            <div className="mt-2 h-1 w-14 rounded-full bg-gradient-to-r from-sky-500 to-indigo-500 transition-all duration-300 group-hover:w-28" />
+          </div>
           <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {categories.map((cat, idx) => {
               const cardThemes = [
@@ -127,13 +130,16 @@ export default function HomePage() {
       {/* Featured Products */}
       <ScrollReveal delayMs={150}>
         <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="mb-6 flex items-center justify-between">
-          <h2 className="text-xl font-bold tracking-tight text-neutral-900">
-            Featured Products
-          </h2>
+        <div className="group mb-6 flex items-end justify-between">
+          <div>
+            <h2 className="bg-gradient-to-r from-slate-900 to-slate-700 bg-clip-text text-2xl font-extrabold tracking-tight text-transparent sm:text-3xl">
+              Featured Products
+            </h2>
+            <div className="mt-2 h-1 w-14 rounded-full bg-gradient-to-r from-sky-500 to-indigo-500 transition-all duration-300 group-hover:w-28" />
+          </div>
           <Link
             href="/products"
-            className="text-sm font-medium text-neutral-600 hover:text-neutral-900"
+            className="rounded-full bg-white/85 px-4 py-1.5 text-sm font-semibold text-sky-700 shadow-sm backdrop-blur-sm transition-all duration-200 hover:translate-x-0.5 hover:bg-white hover:shadow-md"
           >
             View all →
           </Link>
