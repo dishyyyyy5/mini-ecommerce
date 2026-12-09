@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { getAdminToken } from "@/lib/api";
+import { apiRequest, clearAdminToken, getAdminToken } from "@/lib/api";
 import { AdminSidebar } from "@/components/layout/AdminSidebar";
 
 export function AdminGuard({ children }: { children: React.ReactNode }) {
@@ -13,15 +13,23 @@ export function AdminGuard({ children }: { children: React.ReactNode }) {
     const token = getAdminToken();
     if (!token) {
       router.replace("/admin/login");
-    } else {
-      setAuthorized(true);
+      return;
     }
+
+    apiRequest("/auth/me")
+      .then(() => {
+        setAuthorized(true);
+      })
+      .catch(() => {
+        clearAdminToken();
+        router.replace("/admin/login");
+      });
   }, [router]);
 
   if (!authorized) {
     return (
       <div className="mx-auto max-w-7xl px-4 py-12 text-sm text-neutral-500">
-        Checking admin session...
+        Verifying admin session...
       </div>
     );
   }
