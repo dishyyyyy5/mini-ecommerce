@@ -92,9 +92,9 @@ export default function AdminOrdersPage() {
         </div>
       )}
 
-      <div className="mt-6 overflow-x-auto rounded-xl border border-neutral-200 bg-white">
+      <div className="animate-fade-in-up mt-6 overflow-x-auto rounded-2xl border border-slate-200/80 bg-white shadow-sm">
         <table className="w-full text-left text-sm">
-          <thead className="border-b border-neutral-200 bg-neutral-50 text-xs uppercase text-neutral-500">
+          <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase text-slate-500">
             <tr>
               <th className="px-4 py-3">Customer</th>
               <th className="px-4 py-3">Date</th>
