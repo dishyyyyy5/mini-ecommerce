@@ -43,7 +43,7 @@ export default function AdminProductsPage() {
         </h1>
         <Link
           href="/admin/products/new"
-          className="rounded-lg bg-neutral-900 px-4 py-2 text-sm font-medium text-white hover:bg-neutral-800"
+          className="btn-primary-glow rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:from-sky-500 hover:to-blue-500"
         >
           + Add Product
         </Link>
@@ -62,9 +62,9 @@ export default function AdminProductsPage() {
         />
       </div>
 
-      <div className="mt-6 overflow-x-auto rounded-xl border border-neutral-200 bg-white">
+      <div className="mt-6 overflow-x-auto rounded-2xl border border-slate-200/80 bg-white shadow-sm">
         <table className="w-full text-left text-sm">
-          <thead className="border-b border-neutral-200 bg-neutral-50 text-xs uppercase text-neutral-500">
+          <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase text-slate-500">
             <tr>
               <th className="px-4 py-3">Name</th>
               <th className="px-4 py-3">Price</th>

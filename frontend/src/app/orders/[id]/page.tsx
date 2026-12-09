@@ -42,7 +42,7 @@ export default function CustomerOrderDetailPage() {
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
       <Link
         href="/orders"
-        className="text-sm font-medium text-slate-500 hover:text-sky-700"
+        className="inline-flex items-center gap-1.5 rounded-full bg-white/85 px-4 py-1.5 text-sm font-semibold text-slate-700 shadow-sm backdrop-blur-sm transition hover:bg-white hover:text-sky-700"
       >
         ← Back to My Orders
       </Link>
@@ -55,7 +55,7 @@ export default function CustomerOrderDetailPage() {
         </div>
       ) : (
         <div className="mt-6 space-y-6">
-          <div className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:flex-row sm:items-center">
+          <div className="animate-fade-in-up flex flex-col justify-between gap-4 rounded-2xl border border-white/80 bg-gradient-to-br from-white via-indigo-50/70 to-sky-100/70 p-6 shadow-md backdrop-blur-md sm:flex-row sm:items-center">
             <div>
               <h1 className="text-xl font-bold text-slate-900">
                 Order #{order._id.slice(-6).toUpperCase()}
@@ -67,7 +67,10 @@ export default function CustomerOrderDetailPage() {
             <StatusBadge status={order.status} />
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <div
+            className="animate-fade-in-up rounded-2xl border border-white/80 bg-gradient-to-br from-white via-slate-50/95 to-indigo-50/60 p-6 shadow-md backdrop-blur-md"
+            style={{ animationDelay: "80ms" }}
+          >
             <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
               Shipping Details
             </h2>
@@ -80,7 +83,10 @@ export default function CustomerOrderDetailPage() {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <div
+            className="animate-fade-in-up rounded-2xl border border-white/80 bg-gradient-to-br from-white via-slate-50/95 to-indigo-50/60 p-6 shadow-md backdrop-blur-md"
+            style={{ animationDelay: "140ms" }}
+          >
             <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
               Items
             </h2>

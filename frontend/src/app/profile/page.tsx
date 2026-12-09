@@ -118,19 +118,22 @@ export default function ProfilePage() {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-            My Profile
-          </h1>
-          <p className="mt-1 text-sm text-slate-500">
-            Manage your personal details and saved shipping addresses.
-          </p>
+      <div className="animate-fade-in-up flex flex-col justify-between gap-4 rounded-3xl border border-white/80 bg-gradient-to-br from-white via-indigo-50/70 to-sky-100/70 p-6 shadow-md backdrop-blur-md sm:flex-row sm:items-center">
+        <div className="flex items-center gap-4">
+          <span className="velora-logo-badge flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-lg font-extrabold text-white shadow-md">
+            {(user?.name || "U").slice(0, 2).toUpperCase()}
+          </span>
+          <div>
+            <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+              {user?.name || "My Profile"}
+            </h1>
+            <p className="text-sm text-slate-500">{user?.email}</p>
+          </div>
         </div>
         <button
           type="button"
           onClick={handleLogout}
-          className="rounded-xl border border-red-200 bg-red-50 px-4 py-2 text-sm font-semibold text-red-700 transition hover:bg-red-100"
+          className="rounded-xl border border-red-200 bg-red-50 px-5 py-2.5 text-sm font-semibold text-red-700 transition hover:bg-red-100 active:scale-95"
         >
           Logout
         </button>
@@ -140,7 +143,8 @@ export default function ProfilePage() {
         {/* Personal Details */}
         <form
           onSubmit={handleSaveProfile}
-          className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+          className="animate-fade-in-up space-y-4 rounded-2xl border border-white/80 bg-gradient-to-br from-white via-slate-50/95 to-indigo-50/60 p-6 shadow-md backdrop-blur-md"
+          style={{ animationDelay: "80ms" }}
         >
           <h2 className="text-lg font-semibold text-slate-900">
             Personal Details
@@ -182,7 +186,7 @@ export default function ProfilePage() {
           <button
             type="submit"
             disabled={profileMutation.isPending}
-            className="btn-primary-glow rounded-xl bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-sky-700 disabled:opacity-60"
+            className="btn-primary-glow rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:from-sky-500 hover:to-blue-500 active:scale-95 disabled:opacity-60"
           >
             {profileMutation.isPending
               ? "Saving..."
@@ -195,7 +199,8 @@ export default function ProfilePage() {
         {/* Add Address */}
         <form
           onSubmit={handleAddAddress}
-          className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+          className="animate-fade-in-up space-y-4 rounded-2xl border border-white/80 bg-gradient-to-br from-white via-slate-50/95 to-indigo-50/60 p-6 shadow-md backdrop-blur-md"
+          style={{ animationDelay: "140ms" }}
         >
           <h2 className="text-lg font-semibold text-slate-900">
             Add New Address
@@ -251,7 +256,7 @@ export default function ProfilePage() {
           <button
             type="submit"
             disabled={addAddressMutation.isPending}
-            className="rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:opacity-60"
+            className="btn-primary-glow rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:from-sky-500 hover:to-blue-500 active:scale-95 disabled:opacity-60"
           >
             {addAddressMutation.isPending ? "Adding..." : "Add Address"}
           </button>
@@ -259,7 +264,10 @@ export default function ProfilePage() {
       </div>
 
       {/* Saved Addresses */}
-      <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <div
+        className="animate-fade-in-up mt-8 rounded-2xl border border-white/80 bg-gradient-to-br from-white via-slate-50/95 to-indigo-50/60 p-6 shadow-md backdrop-blur-md"
+        style={{ animationDelay: "200ms" }}
+      >
         <h2 className="text-lg font-semibold text-slate-900">
           Saved Addresses ({addresses.length})
         </h2>

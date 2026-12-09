@@ -76,74 +76,78 @@ export function ProductDetailClient({ slug }: { slug: string }) {
   };
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
       <Link
         href="/products"
-        className="text-sm font-medium text-neutral-500 hover:text-neutral-900"
+        className="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-4 py-1.5 text-sm font-semibold text-slate-700 shadow-sm backdrop-blur-sm transition hover:bg-white hover:text-sky-700"
       >
         ← Back to Shop
       </Link>
 
-      <div className="mt-6 grid grid-cols-1 gap-10 md:grid-cols-2">
-        <div className="overflow-hidden rounded-xl border border-neutral-200 bg-neutral-100">
+      <div className="animate-fade-in-up mt-6 grid grid-cols-1 gap-8 rounded-3xl border border-white/80 bg-white/95 p-6 shadow-xl shadow-slate-900/10 backdrop-blur-md sm:p-10 md:grid-cols-2">
+        <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-100 shadow-sm">
           <img
             src={imageUrl}
             alt={product.name}
-            className="h-full w-full object-cover"
+            className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
           />
         </div>
 
         <div className="flex flex-col justify-between">
           <div>
             {categoryName && (
-              <p className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+              <span className="inline-block rounded-full bg-sky-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-sky-700">
                 {categoryName}
-              </p>
+              </span>
             )}
-            <h1 className="mt-2 text-3xl font-bold tracking-tight text-neutral-900">
+            <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900">
               {product.name}
             </h1>
-            <p className="mt-3 text-2xl font-semibold text-neutral-900">
+            <p className="mt-3 text-3xl font-extrabold text-slate-900">
               {formatPrice(product.price)}
             </p>
-            <p className="mt-4 leading-relaxed text-neutral-600">
+            <p className="mt-4 leading-relaxed text-slate-600">
               {product.description}
             </p>
-            <p className="mt-4 text-sm text-neutral-500">
-              Availability:{" "}
+            <div className="mt-5 inline-flex items-center gap-2 rounded-full bg-slate-100 px-3.5 py-1.5 text-xs font-semibold">
+              <span
+                className={`h-2 w-2 rounded-full ${
+                  product.stock > 0 ? "bg-emerald-500" : "bg-red-500"
+                }`}
+              />
               <span
                 className={
-                  product.stock > 0
-                    ? "font-medium text-emerald-700"
-                    : "font-medium text-red-600"
+                  product.stock > 0 ? "text-emerald-700" : "text-red-600"
                 }
               >
                 {product.stock > 0 ? `${product.stock} in stock` : "Out of stock"}
               </span>
-            </p>
+            </div>
           </div>
 
-          <div className="mt-8 space-y-4">
+          <div className="mt-8 space-y-4 border-t border-slate-100 pt-6">
             {product.stock > 0 && (
               <div className="flex items-center gap-4">
-                <label className="text-sm font-medium text-neutral-700">
+                <label className="text-sm font-semibold text-slate-700">
                   Quantity
                 </label>
-                <div className="flex items-center rounded-lg border border-neutral-300">
+                <div className="flex items-center rounded-xl border border-slate-300 bg-white">
                   <button
                     type="button"
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                    className="px-3 py-1.5 text-sm font-medium hover:bg-neutral-100"
+                    className="px-3.5 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100"
                   >
                     -
                   </button>
-                  <span className="px-4 py-1.5 text-sm font-medium">{quantity}</span>
+                  <span className="px-4 py-2 text-sm font-bold text-slate-900">
+                    {quantity}
+                  </span>
                   <button
                     type="button"
                     onClick={() =>
                       setQuantity((q) => Math.min(product.stock, q + 1))
                     }
-                    className="px-3 py-1.5 text-sm font-medium hover:bg-neutral-100"
+                    className="px-3.5 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100"
                   >
                     +
                   </button>
@@ -155,7 +159,7 @@ export function ProductDetailClient({ slug }: { slug: string }) {
               type="button"
               onClick={handleAddToCart}
               disabled={product.stock <= 0}
-              className="w-full rounded-lg bg-neutral-900 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-neutral-800 active:scale-95 disabled:cursor-not-allowed disabled:bg-neutral-300"
+              className="btn-primary-glow w-full rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 px-6 py-3.5 text-sm font-semibold text-white shadow-md transition-all duration-200 hover:from-sky-500 hover:to-blue-500 active:scale-95 disabled:cursor-not-allowed disabled:from-slate-200 disabled:to-slate-200 disabled:text-slate-400"
             >
               {product.stock <= 0
                 ? "Out of Stock"

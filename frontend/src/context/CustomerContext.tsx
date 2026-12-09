@@ -43,7 +43,7 @@ interface CustomerContextValue {
   addresses: CustomerAddress[];
   isLoggedIn: boolean;
   isLoading: boolean;
-  refreshProfile: () => Promise<void>;
+  refreshProfile: () => Promise<CustomerProfile | null>;
   logout: () => void;
 }
 
@@ -52,7 +52,7 @@ const CustomerContext = createContext<CustomerContextValue>({
   addresses: [],
   isLoggedIn: false,
   isLoading: true,
-  refreshProfile: async () => {},
+  refreshProfile: async () => null,
   logout: () => {},
 });
 
@@ -62,13 +62,13 @@ export function CustomerProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<CustomerProfile | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
-  const refreshProfile = useCallback(async () => {
+  const refreshProfile = useCallback(async (): Promise<CustomerProfile | null> => {
     const token = getCustomerToken();
     if (!token) {
       setUser(null);
       dispatch(logoutCustomer());
       setIsLoading(false);
-      return;
+      return null;
     }
 
     try {
@@ -83,10 +83,12 @@ export function CustomerProvider({ children }: { children: React.ReactNode }) {
           phone: res.data.phone || "",
         })
       );
+      return res.data;
     } catch {
       clearCustomerToken();
       setUser(null);
       dispatch(logoutCustomer());
+      return null;
     } finally {
       setIsLoading(false);
     }

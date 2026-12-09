@@ -81,13 +81,13 @@ function ProductsContent() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="mb-8 flex items-center justify-between">
+      <div className="animate-fade-in-up mb-8 flex flex-col justify-between gap-4 rounded-3xl border border-white/80 bg-gradient-to-br from-white via-indigo-50/70 to-sky-100/70 p-6 shadow-md backdrop-blur-md sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-neutral-900">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
             All Products
           </h1>
           {pagination && (
-            <p className="mt-1 text-sm text-neutral-500">
+            <p className="mt-1 text-sm text-slate-500">
               Showing {products.length} of {pagination.total} products
             </p>
           )}
@@ -95,7 +95,7 @@ function ProductsContent() {
         <button
           type="button"
           onClick={() => dispatch(toggleFilterDrawer())}
-          className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50"
+          className="btn-primary-glow inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:from-sky-500 hover:to-blue-500 active:scale-95"
         >
           <span>Filters</span>
         </button>
@@ -108,7 +108,7 @@ function ProductsContent() {
             className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm"
             onClick={() => dispatch(closeFilterDrawer())}
           />
-          <div className="relative z-10 max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-t-3xl bg-white p-6 shadow-2xl">
+          <div className="animate-slide-up relative z-10 max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-t-3xl bg-white p-6 shadow-2xl">
             <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-slate-300" />
             <Filters
               categories={categories}
@@ -119,7 +119,7 @@ function ProductsContent() {
             <button
               type="button"
               onClick={() => dispatch(closeFilterDrawer())}
-              className="btn-primary-glow mt-4 w-full rounded-xl bg-sky-600 py-3 text-sm font-semibold text-white transition hover:bg-sky-700"
+              className="btn-primary-glow mt-6 w-full rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 py-3.5 text-sm font-semibold text-white shadow-md transition hover:from-sky-500 hover:to-blue-500 active:scale-[0.99]"
             >
               Apply Filters
             </button>

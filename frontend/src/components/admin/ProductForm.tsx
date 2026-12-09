@@ -216,7 +216,7 @@ export function ProductForm({
       <button
         type="submit"
         disabled={isSubmitting}
-        className="btn-primary-glow rounded-xl bg-sky-600 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-sky-700 disabled:opacity-50"
+        className="btn-primary-glow rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:from-sky-500 hover:to-blue-500 active:scale-95 disabled:opacity-50"
       >
         {isSubmitting ? "Saving..." : submitLabel}
       </button>

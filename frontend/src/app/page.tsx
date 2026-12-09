@@ -33,6 +33,41 @@ export default function HomePage() {
         <HeroCarousel />
       </div>
 
+      {/* Storefront Trust & Perks Strip */}
+      <ScrollReveal delayMs={50}>
+        <section className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div className="card-3d flex items-center gap-4 rounded-2xl border border-white/60 bg-white/80 p-4 shadow-sm backdrop-blur-md">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-100 text-lg text-sky-700">
+                ⚡
+              </span>
+              <div>
+                <p className="text-sm font-bold text-slate-900">Fast Delivery</p>
+                <p className="text-xs text-slate-500">Free shipping on all orders</p>
+              </div>
+            </div>
+            <div className="card-3d flex items-center gap-4 rounded-2xl border border-white/60 bg-white/85 p-4 shadow-sm backdrop-blur-md transition-all duration-300 hover:scale-[1.02] hover:shadow-md">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-100 text-lg text-indigo-700">
+                🔄
+              </span>
+              <div>
+                <p className="text-sm font-bold text-slate-900">Easy Returns</p>
+                <p className="text-xs text-slate-500">30-day hassle-free returns</p>
+              </div>
+            </div>
+            <div className="card-3d flex items-center gap-4 rounded-2xl border border-white/60 bg-white/80 p-4 shadow-sm backdrop-blur-md">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-100 text-lg text-teal-700">
+                ✨
+              </span>
+              <div>
+                <p className="text-sm font-bold text-slate-900">Curated Quality</p>
+                <p className="text-xs text-slate-500">Handpicked everyday essentials</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </ScrollReveal>
+
       {/* Categories */}
       {categories.length > 0 && (
         <ScrollReveal delayMs={100}>

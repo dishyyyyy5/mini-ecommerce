@@ -10,7 +10,7 @@ export function CartSummary({ showCheckoutButton = true }: { showCheckoutButton?
   const subtotal = useAppSelector(selectCartSubtotal);
 
   return (
-    <div className="rounded-xl border border-neutral-200 bg-neutral-50 p-6">
+    <div className="rounded-2xl border border-white/80 bg-gradient-to-br from-white via-indigo-50/80 to-sky-100/80 p-6 shadow-md backdrop-blur-md">
       <h2 className="text-lg font-semibold text-neutral-900">Order Summary</h2>
       <div className="mt-4 space-y-3 border-b border-neutral-200 pb-4 text-sm">
         <div className="flex justify-between text-neutral-600">
@@ -29,7 +29,7 @@ export function CartSummary({ showCheckoutButton = true }: { showCheckoutButton?
       {showCheckoutButton && (
         <Link
           href="/checkout"
-          className="mt-6 block w-full rounded-lg bg-neutral-900 px-4 py-3 text-center text-sm font-medium text-white transition hover:bg-neutral-800"
+          className="btn-primary-glow mt-6 block w-full rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 px-4 py-3 text-center text-sm font-semibold text-white shadow-md transition hover:from-sky-500 hover:to-blue-500 active:scale-[0.99]"
         >
           Proceed to Checkout
         </Link>

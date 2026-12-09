@@ -131,7 +131,7 @@ export default function CheckoutPage() {
       <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-3">
         <form
           onSubmit={handleSubmit}
-          className="space-y-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-2"
+          className="animate-fade-in-up space-y-5 rounded-2xl border border-white/80 bg-gradient-to-br from-white via-indigo-50/80 to-sky-100/80 p-6 shadow-md backdrop-blur-md lg:col-span-2"
         >
           <div className="flex items-center justify-between border-b border-slate-100 pb-4">
             <div>
@@ -222,7 +222,7 @@ export default function CheckoutPage() {
           <button
             type="submit"
             disabled={mutation.isPending}
-            className="btn-primary-glow w-full rounded-xl bg-sky-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-sky-700 disabled:opacity-50"
+            className="btn-primary-glow w-full rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 px-6 py-3.5 text-sm font-semibold text-white shadow-md transition hover:from-sky-500 hover:to-blue-500 active:scale-[0.99] disabled:opacity-50"
           >
             {mutation.isPending ? "Placing Order..." : "Place Order"}
           </button>

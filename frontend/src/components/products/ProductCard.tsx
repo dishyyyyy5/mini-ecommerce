@@ -38,7 +38,7 @@ export function ProductCard({ product }: { product: Product }) {
   };
 
   return (
-    <div className="card-3d group flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm transition-all duration-300 hover:border-sky-300 hover:shadow-xl hover:shadow-sky-100/60">
+    <div className="card-3d group flex flex-col overflow-hidden rounded-2xl border border-white/80 bg-gradient-to-br from-white via-slate-50/90 to-slate-100/80 shadow-md transition-all duration-300 hover:border-white hover:shadow-xl hover:shadow-slate-900/15">
       <Link
         href={`/products/${product.slug}`}
         className="relative aspect-[4/3] overflow-hidden bg-slate-100"

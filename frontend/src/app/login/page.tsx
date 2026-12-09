@@ -41,8 +41,12 @@ export default function CustomerLoginPage() {
       }),
     onSuccess: async (res) => {
       setCustomerToken(res.data.token);
-      await refreshProfile();
-      router.replace("/profile");
+      const profile = await refreshProfile();
+      if (profile && profile.addresses && profile.addresses.length > 0) {
+        router.replace("/");
+      } else {
+        router.replace("/profile");
+      }
     },
     onError: (err: Error) => {
       setError(err.message);
@@ -56,8 +60,8 @@ export default function CustomerLoginPage() {
   };
 
   return (
-    <div className="flex min-h-[calc(100vh-8rem)] items-center justify-center bg-gradient-to-br from-slate-50 via-sky-50/50 to-white px-4 py-12">
-      <div className="animate-fade-in-up w-full max-w-md rounded-2xl border border-slate-200/80 bg-white p-8 shadow-xl shadow-slate-200/50">
+    <div className="flex min-h-[calc(100vh-8rem)] items-center justify-center px-4 py-12">
+      <div className="animate-fade-in-up w-full max-w-md rounded-2xl border border-sky-300/70 bg-gradient-to-br from-sky-100 via-blue-50 to-indigo-100/80 p-8 shadow-xl shadow-sky-900/15">
         <div className="flex flex-col items-center text-center">
           <span className="velora-logo-badge flex h-12 w-12 items-center justify-center rounded-2xl text-white shadow-md ring-1 ring-sky-400/40">
             <svg
@@ -137,7 +141,7 @@ export default function CustomerLoginPage() {
             {mutation.isPending && (
               <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
             )}
-            {mutation.isPending ? "Signing in..." : "Sign In"}
+            {mutation.isPending ? "Logging in..." : "Login"}
           </button>
         </form>
 

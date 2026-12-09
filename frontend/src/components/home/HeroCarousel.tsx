@@ -85,7 +85,9 @@ export function HeroCarousel() {
               <img
                 src={slide.image}
                 alt={slide.title}
-                className="h-full w-full object-cover"
+                className={`h-full w-full object-cover ${
+                  isActive ? "animate-ken-burns" : ""
+                }`}
               />
               <div className="absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-950/50 to-transparent" />
 

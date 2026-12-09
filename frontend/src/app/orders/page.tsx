@@ -38,7 +38,7 @@ export default function CustomerOrdersPage() {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
-      <div className="flex items-center justify-between">
+      <div className="animate-fade-in-up flex flex-col justify-between gap-4 rounded-3xl border border-white/80 bg-gradient-to-br from-white via-indigo-50/70 to-sky-100/70 p-6 shadow-md backdrop-blur-md sm:flex-row sm:items-center">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-slate-900">
             My Orders
@@ -49,7 +49,7 @@ export default function CustomerOrdersPage() {
         </div>
         <Link
           href="/products"
-          className="btn-primary-glow rounded-xl bg-sky-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-sky-700"
+          className="btn-primary-glow rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:from-sky-500 hover:to-blue-500 active:scale-95"
         >
           Shop More
         </Link>
@@ -85,11 +85,12 @@ export default function CustomerOrdersPage() {
         </div>
       ) : (
         <div className="mt-8 space-y-4">
-          {orders.map((order) => (
+          {orders.map((order, idx) => (
             <Link
               key={order._id}
               href={`/orders/${order._id}`}
-              className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-sky-300 hover:shadow-md sm:flex-row sm:items-center"
+              style={{ animationDelay: `${idx * 60}ms` }}
+              className="animate-fade-in-up card-3d flex flex-col justify-between gap-4 rounded-2xl border border-white/80 bg-gradient-to-br from-white via-slate-50/95 to-indigo-50/60 p-5 shadow-md backdrop-blur-md transition hover:border-sky-300 hover:shadow-lg sm:flex-row sm:items-center"
             >
               <div>
                 <p className="font-mono text-xs text-slate-500">
